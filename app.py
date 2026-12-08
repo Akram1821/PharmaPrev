@@ -101,21 +101,21 @@ def load_csv(content):
 
     df.columns = df.columns.str.strip()
 
-    if "date" not in df.columns:
-        raise ValueError("La colonne date est introuvable.")
+    if "Date" not in df.columns:
+        raise ValueError("La colonne Date est introuvable.")
 
-    df["date"] = pd.to_datetime(
-        df["date"],
+    df["Date"] = pd.to_datetime(
+        df["Date"],
         dayfirst=True,
         errors="coerce"
     )
 
-    df = df.dropna(subset=["date"])
-    df = df.sort_values("date")
+    df = df.dropna(subset=["Date"])
+    df = df.sort_values("Date")
 
     for col in df.columns:
 
-        if col == "date":
+        if col == "Date":
             continue
 
         df[col] = pd.to_numeric(
@@ -127,7 +127,7 @@ def load_csv(content):
 
         df[col] = df[col].clip(lower=0)
 
-    return df.groupby("date").sum(numeric_only=True).sort_index()
+    return df.groupby("Date").sum(numeric_only=True).sort_index()
 
 
 @st.cache_data(show_spinner=False)
